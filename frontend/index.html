@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Score de Risque Paludisme</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <h1>🏥 E-Santé Paludisme</h1>
+            <p>Système Intelligent de Triage - ESATIC</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- FORMULAIRE -->
+        <section class="card" id="section-form">
+            <h2>📋 Patient Information (Informations Patient)</h2>
+
+            <div class="form-grid">
+
+                <!-- Données démographiques -->
+                <div class="form-group">
+                    <label>Age (Âge)</label>
+                    <input type="number" id="age" min="1" max="100" placeholder="Ex: 35" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender (Sexe)</label>
+                    <select id="sexe">
+                        <option value="M">Male (Masculin)</option>
+                        <option value="F">Female (Féminin)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Temperature (Température °C)</label>
+                    <input type="number" id="temperature" step="0.1" min="35" max="42" placeholder="Ex: 38.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Distance to lake/swamp (Distance lac/marécage en km)</label>
+                    <input type="number" id="distance_lac_km" step="0.1" min="0" max="50" placeholder="Ex: 3.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Risk zone (Zone de risque)</label>
+                    <select id="zone_risque">
+                        <option value="Elevee">High (Élevée)</option>
+                        <option value="Moyenne">Medium (Moyenne)</option>
+                        <option value="Faible">Low (Faible)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Rainy season (Saison des pluies)</label>
+                    <select id="saison_pluies">
+                        <option value="Oui">Yes (Oui)</option>
+                        <option value="Non">No (Non)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Symptômes -->
+            <h3>🤒 Symptoms (Symptômes)</h3>
+            <div class="symptoms-grid">
+
+                <label class="symptom-item">
+                    <input type="checkbox" id="fievre">
+                    <span>🌡️ Fever (Fièvre)</span>
+                </label>
+
+                <label class="symptom-item">
+                    <input type="checkbox" id="maux_tete">
+                    <span>🤕 Headache (Maux de tête)</span>
+                </label>
+
+                <label class="symptom-item">
+                    <input type="checkbox" id="frissons">
+                    <span>🥶 Chills (Frissons)</span>
+                </label>
+
+                <label class="symptom-item">
+                    <input type="checkbox" id="fatigue">
+                    <span>😴 Fatigue</span>
+                </label>
+
+                <label class="symptom-item">
+                    <input type="checkbox" id="nausees">
+                    <span>🤢 Nausea (Nausées)</span>
+                </label>
+
+                <label class="symptom-item">
+                    <input type="checkbox" id="douleurs_musculaires">
+                    <span>💪 Muscle pain (Douleurs musculaires)</span>
+                </label>
+
+            </div>
+
+            <button id="btn-predict" onclick="predict()">
+                🔍 Calculate Risk Score (Calculer le Score de Risque)
+            </button>
+
+        </section>
+
+        <!-- RÉSULTAT -->
+        <section class="card hidden" id="section-result">
+
+            <h2>📊 Result (Résultat)</h2>
+
+            <!-- Score principal -->
+            <div id="score-container" class="score-container">
+                <div id="score-circle" class="score-circle">
+                    <span id="score-value">0%</span>
+                    <small>Risk Score</small>
+                </div>
+                <div id="score-info">
+                    <h3 id="score-niveau"></h3>
+                    <p id="score-recommandation"></p>
+                </div>
+            </div>
+
+            <!-- Barre de progression -->
+            <div class="progress-bar-container">
+                <div class="progress-labels">
+                    <span>🟢 Low (Faible)</span>
+                    <span>🟡 Medium (Moyen)</span>
+                    <span>🔴 High (Élevé)</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="progress-seuils">
+                    <span>0%</span>
+                    <span style="margin-left:26%">30%</span>
+                    <span style="margin-left:35%">70%</span>
+                    <span style="margin-left:25%">100%</span>
+                </div>
+            </div>
+
+            <!-- SHAP - Facteurs de risque -->
+            <div class="shap-container">
+                <h3>🔍 Risk factors explanation (Explication des facteurs - SHAP)</h3>
+                <p class="shap-subtitle">Contribution of each factor to the score (Contribution de chaque facteur au score)</p>
+                <div id="shap-bars"></div>
+            </div>
+
+            <!-- Bouton reset -->
+            <button class="btn-secondary" onclick="reset()">
+                ← New Patient (Nouveau Patient)
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ESATIC © 2025-2026 | Encadrant : Dr KOPOIN Charlemagne | E-Santé Paludisme</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

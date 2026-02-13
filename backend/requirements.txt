@@ -1,0 +1,10 @@
+pandas
+numpy
+xgboost
+shap
+scikit-learn
+flask
+flask-cors
+pymongo
+matplotlib
+seaborn
